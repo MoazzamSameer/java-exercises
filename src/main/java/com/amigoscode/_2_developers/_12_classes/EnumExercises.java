@@ -12,6 +12,23 @@ public class EnumExercises {
     // TODO: 1 - Create an enum called Season with four constants:
     //  SPRING, SUMMER, AUTUMN, WINTER
     //  For now, just declare them without any fields or methods.
+    enum Season {
+        SPRING("Flowers bloom"),
+        SUMMER("Sun shines"),
+        AUTUMN("Leaves fall"),
+        WINTER("Snow falls");
+
+        private final String description;
+
+        Season(String description) {
+            this.description = description;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+    }
+
 
 
     // TODO: 2 - Modify the Season enum to add:
@@ -21,6 +38,8 @@ public class EnumExercises {
     //    SPRING("Flowers bloom"), SUMMER("Sun shines"),
     //    AUTUMN("Leaves fall"), WINTER("Snow falls")
     //  Note: Enum constructors are always private (even without the keyword).
+
+
 
 
     // TODO: 3 - Add a method getDescription() to the Season enum that
@@ -34,7 +53,19 @@ public class EnumExercises {
     //  - A private final int 'level' field
     //  - A constructor that takes an int level
     //  - A getter getLevel()
+enum Priority {
+        LOW(1),
+        MEDIUM(2),
+        HIGH(3);
 
+        private final int level;
+        Priority(int level) {
+            this.level = level;
+        }
+        public int  getLevel()  {
+         return level;
+        }
+    }
 
     public static void main(String[] args) {
         System.out.println("=== Season Switch ===");
@@ -43,12 +74,37 @@ public class EnumExercises {
         //  using the getDescription() method.
         //  Test with Season.SUMMER.
 
+        switch (Season.SUMMER) {
+            case SPRING:
+                System.out.println(Season.SPRING.getDescription());
+                break;
+                case SUMMER:
+                System.out.println(Season.SUMMER.getDescription());
+                break;
+                case AUTUMN:
+                System.out.println(Season.AUTUMN.getDescription());
+                break;
+                case WINTER:
+                System.out.println(Season.WINTER.getDescription());
+                break;
+                default:
+                    break;
+
+        }
+
 
         System.out.println("\n=== Iterate Over Enum Values ===");
         // TODO: 6 - Use Season.values() to get an array of all Season constants.
         //  Loop through them and print each one with its description and ordinal.
         //  Example output: "0: SPRING - Flowers bloom"
         //  Also iterate over Priority.values() and print each with its level.
+        for (Season season : Season.values()) {
+            System.out.println(season.ordinal() + ": " + season + " - " + season.getDescription());
+        }
+        for (Priority priority : Priority.values()) {
+            System.out.println(priority + " (level " + priority.getLevel() + ")");
+        }
+
 
     }
 }
